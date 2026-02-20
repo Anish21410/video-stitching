@@ -1,0 +1,25 @@
+pip install moviepy
+
+from moviepy.editor import VideoFileClip, concatenate_videoclips
+
+# Load your videos in order
+video1 = VideoFileClip("/content/binary-data (5).mp4")
+video2 = VideoFileClip("/content/binary-data (6).mp4")
+video3 = VideoFileClip("/content/binary-data (7).mp4")
+
+# Stitch them together
+final_video = concatenate_videoclips(
+    [video1, video2, video3],
+    method="compose"
+)
+
+# Export final video
+final_video.write_videofile(
+    "final_60sec_video.mp4",
+    codec="libx264",
+    audio_codec="aac",
+    fps=30
+)
+
+
+
